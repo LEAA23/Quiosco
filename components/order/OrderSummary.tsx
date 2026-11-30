@@ -4,6 +4,7 @@ import ProductDetails from "./ProductDetails";
 import { useMemo } from "react";
 import { formatCurrency } from "@/src/utils";
 import createOrder from "@/actions/create-order";
+import { OrderSquema } from "@/src/squema";
 
 
 const OrderSummary = () => {
@@ -11,7 +12,11 @@ const OrderSummary = () => {
   const total = useMemo(() => order.reduce((total, product) => ( product.quantity * product.price ) + total, 0) ,[order]);
 
   const handleCreateOrder = ( formData : FormData ) => {
-    createOrder();
+    const data = {
+      name: formData.get("name")
+    }
+
+    const result = OrderSquema.safeParse( data )
   }
 
   return (
