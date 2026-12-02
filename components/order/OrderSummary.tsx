@@ -5,18 +5,36 @@ import { useMemo } from "react";
 import { formatCurrency } from "@/src/utils";
 import createOrder from "@/actions/create-order";
 import { OrderSquema } from "@/src/squema";
+import { toast } from "react-toastify";
 
 
 const OrderSummary = () => {
   const order = useStore( state => state.order );
   const total = useMemo(() => order.reduce((total, product) => ( product.quantity * product.price ) + total, 0) ,[order]);
 
-  const handleCreateOrder = ( formData : FormData ) => {
+  const handleCreateOrder = async( formData : FormData ) => {
     const data = {
-      name: formData.get("name")
+      name: formData.get("name"),
+      total,
+      order
     }
 
-    const result = OrderSquema.safeParse( data )
+    const result = OrderSquema.safeParse( data );
+    
+    if(!result.success) {
+      result.error.issues.forEach((issue) => {
+        toast.error( issue.message );
+      })
+
+      return;
+    }
+
+    const response = await createOrder( data );
+    if( response?.errors ) {
+      response.errors.forEach(issue => {
+        toast.error( issue.message )
+      })
+    }
   }
 
   return (

@@ -1,7 +1,21 @@
 "use server"
 
-export const createOrder = async() => {
-    console.log(111)
+import { OrderSquema } from "@/src/squema";
+
+export const createOrder = async( data: unknown ) => {
+    const result = OrderSquema.safeParse( data );
+
+    if( !result.success ) {
+        return {
+            errors: result.error.issues
+        }
+    }
+
+    try {
+        
+    } catch (error) {
+        console.log( error );
+    }
 }
 
 export default createOrder;
