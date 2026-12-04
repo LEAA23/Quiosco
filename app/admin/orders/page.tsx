@@ -1,8 +1,13 @@
+import Heading from '@/components/ui/Heading'
 import React from 'react'
 
 const OrdersPage = () => {
   return (
-    <div>orders</div>
+    <>
+      <Heading>
+        Administrar Ordenes
+      </Heading>
+    </>
   )
 }
 
