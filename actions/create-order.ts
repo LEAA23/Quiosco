@@ -1,5 +1,6 @@
 "use server"
 
+import { prisma } from "@/src/lib/prisma";
 import { OrderSquema } from "@/src/squema";
 
 export const createOrder = async( data: unknown ) => {
@@ -12,7 +13,18 @@ export const createOrder = async( data: unknown ) => {
     }
 
     try {
-        
+        await prisma.order.create({
+            data: {
+                name: result.data.name,
+                total: result.data.total,
+                orderProducts: {
+                    create: result.data.order.map(product => ({
+                        productId: product.id,
+                        quantity: product.quantity
+                    }))
+                }
+            }
+        })
     } catch (error) {
         console.log( error );
     }

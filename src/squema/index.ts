@@ -6,8 +6,8 @@ export const OrderSquema = z.object({
     order: z.array(
         z.object({
             id: z.number(),
-            name: z.string,
-            pice: z.number(),
+            name: z.string(),
+            price: z.number(),
             quantity: z.number(),
             subtotal: z.number()
         })

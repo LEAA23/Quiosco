@@ -10,14 +10,17 @@ import { toast } from "react-toastify";
 
 const OrderSummary = () => {
   const order = useStore( state => state.order );
+  const cleanOrder = useStore( state => state.cleanOrder );
   const total = useMemo(() => order.reduce((total, product) => ( product.quantity * product.price ) + total, 0) ,[order]);
 
   const handleCreateOrder = async( formData : FormData ) => {
+
     const data = {
       name: formData.get("name"),
       total,
       order
     }
+    console.log(data)
 
     const result = OrderSquema.safeParse( data );
     
@@ -35,6 +38,9 @@ const OrderSummary = () => {
         toast.error( issue.message )
       })
     }
+
+    toast.success("Pedido realizado correctamente");
+    cleanOrder();
   }
 
   return (
