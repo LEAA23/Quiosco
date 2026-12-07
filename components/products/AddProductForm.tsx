@@ -1,10 +1,24 @@
 "use client"
+import { ProductSchema } from '@/src/types'
 import React from 'react'
+import { toast } from 'react-toastify'
 
 const AddProductForm = ( { children } : { children: React.ReactNode } ) => {
     const handleSubmit = async(formData : FormData) => {
-
-} 
+        const data = {
+            name: formData.get("name"),
+            price: formData.get("price"),
+            categoryId: formData.get("categoryId")
+        }
+        const result = ProductSchema.safeParse(data);
+        if(!result.success) {
+            result.error.issues.map(issue => {
+                toast.error(issue.message);
+            });
+            return;
+            
+        }
+    } 
 
   return (
     <div className='bg-white mt-10 px-5 py-10 rounded-md shadow-md max-w-3xl mx-auto'>
