@@ -1,3 +1,4 @@
+import z from "zod";
 import { Order, OrderProducts, Product } from "../generated/prisma/client";
 
 export type OrderItem = Pick<Product, "id" | "name" | "price"> & {
@@ -10,3 +11,7 @@ export type OrderWithProducts = Order & {
         product: Product
     } )[]
 }
+
+export const SearchSquema = z.object({
+    search: z.string().trim().min(1, { message: "La busqueda no puede ir vacia" })
+})
