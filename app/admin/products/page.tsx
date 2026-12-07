@@ -1,7 +1,12 @@
+import ProductsPagination from '@/components/products/ProductsPagination';
 import ProductTable from '@/components/products/ProductTable';
 import Heading from '@/components/ui/Heading';
 import { prisma } from '@/src/lib/prisma';
 import React from 'react';
+
+const productCount = async() => {
+  return await prisma.product.count();
+}
 
 const getProducts = async( page : number, pageSize : number ) => {
 
@@ -23,7 +28,11 @@ const ProductsPage = async( { searchParams } : { searchParams: { page: string } 
 
   const page = +searchParams.page || 1;
   const pageSize = 10
-  const products = await getProducts( page, pageSize );
+
+  const productsData =  getProducts( page, pageSize );
+  const totalProductsData =  productCount();
+  const [ products, totalProducts ] = await Promise.all([ productsData, totalProductsData ]);
+
   return (
     <>
       <Heading>
@@ -32,6 +41,10 @@ const ProductsPage = async( { searchParams } : { searchParams: { page: string } 
 
       <ProductTable
         products={ products }
+      />
+
+      <ProductsPagination
+        page={page}
       />
     </>
   )
