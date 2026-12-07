@@ -33,6 +33,8 @@ const ProductsPage = async( { searchParams } : { searchParams: { page: string } 
   const totalProductsData =  productCount();
   const [ products, totalProducts ] = await Promise.all([ productsData, totalProductsData ]);
 
+  const totalPages = Math.ceil( totalProducts / pageSize );
+
   return (
     <>
       <Heading>
@@ -45,6 +47,7 @@ const ProductsPage = async( { searchParams } : { searchParams: { page: string } 
 
       <ProductsPagination
         page={page}
+        totalPages={ totalPages }
       />
     </>
   )
