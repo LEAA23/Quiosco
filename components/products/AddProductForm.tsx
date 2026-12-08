@@ -1,14 +1,18 @@
 "use client"
+import { createProduct } from '@/actions/create-product'
 import { ProductSchema } from '@/src/types'
+import { redirect } from 'next/navigation'
 import React from 'react'
 import { toast } from 'react-toastify'
 
 const AddProductForm = ( { children } : { children: React.ReactNode } ) => {
+
     const handleSubmit = async(formData : FormData) => {
         const data = {
             name: formData.get("name"),
             price: formData.get("price"),
-            categoryId: formData.get("categoryId")
+            categoryId: formData.get("categoryId"),
+            image: formData.get("image")
         }
         const result = ProductSchema.safeParse(data);
         if(!result.success) {
@@ -16,8 +20,25 @@ const AddProductForm = ( { children } : { children: React.ReactNode } ) => {
                 toast.error(issue.message);
             });
             return;
-            
+
         }
+
+        const formDataWithImage = new FormData();
+        formDataWithImage.append("name", result.data.name);
+        formDataWithImage.append("price", String(result.data.price) );
+        formDataWithImage.append("categoryId", String(result.data.categoryId) );
+        formDataWithImage.append("image", result.data.image);
+
+        const response = await createProduct(formDataWithImage);
+        if(response?.errors) {
+            response.errors.forEach(issue => {
+                toast.error( issue.message );
+            });
+            return;
+        }
+
+        toast.success("Producto creado correctamente");
+        redirect("/admin/products");
     } 
 
   return (
