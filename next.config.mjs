@@ -1,4 +1,3 @@
-import { Protocol } from '@aws-sdk/client-s3';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -6,7 +5,7 @@ const nextConfig = {
         remotePatterns : [
             {
                 protocol: "https",
-                hostname: ""
+                hostname: "quiosco-bucket-948102249704-us-east-2-an.s3.us-east-2.amazonaws.com"
             }
         ]
     }
