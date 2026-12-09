@@ -1,11 +1,13 @@
 "use client"
 
+import { getImagePath } from "@/src/utils/getImagePath";
 import Image from "next/image";
-import { ChangeEvent, useState } from "react"
+import { ChangeEvent, useEffect, useState } from "react"
 import { TbPhotoPlus } from "react-icons/tb"
 
-const ImageUpload = () => {
+const ImageUpload = ( {image} : { image: string | undefined } ) => {
     const [imageUrl, setImageUrl] = useState("");
+    const [currentImage, setCurrentImage] = useState("");
 
     //Creamos un URL temporal para la imagen que sube el usuario
     const handleChange = ( e: ChangeEvent<HTMLInputElement> ) => {
@@ -16,6 +18,22 @@ const ImageUpload = () => {
         setImageUrl(url);
 
     }
+
+    useEffect(() => {
+        const getCurrentImage = async () => {
+            console.log(image)
+            if (!image) {
+                setCurrentImage("");
+                return;
+            }
+
+            const url = await getImagePath(image);
+            setCurrentImage(url);
+        };
+
+        getCurrentImage();
+    }, [image])
+
     
   return (
     <>
@@ -37,6 +55,7 @@ const ImageUpload = () => {
                     type="file" 
                     accept="image/*" 
                     className="hidden"
+                    defaultValue={imageUrl? imageUrl: image }
                     onChange={handleChange}
                 />
 
@@ -54,6 +73,23 @@ const ImageUpload = () => {
                 )}
 
             </div>
+
+            {image && !imageUrl && (
+                <div
+                    className="space-y-2"
+                >
+                    <label>Imagen actual:</label>
+                    <div
+                        className="relative w-64 aspect-square"
+                    >
+                        <Image
+                            fill
+                            src={ currentImage  }
+                            alt="Imagen del producto"
+                        />
+                    </div>
+                </div>
+            )}
         </div>
     </>
   )
