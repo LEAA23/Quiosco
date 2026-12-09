@@ -22,7 +22,7 @@ const OrderPage = async ({params} : { params: { category: string } }) => {
         Elige y personaliza tu pedido a continuaci&oacute;n
       </Heading>
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 2xl:grid-cols-4 gap-4 items-start">
+      <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-4 gap-4 items-start">
         {products.map(product => (
           <ProductCard
             key={product.id}

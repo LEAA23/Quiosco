@@ -5,7 +5,6 @@ import { prisma } from "@/src/lib/prisma";
 import { ProductSchema } from "@/src/types"
 import { compressImage } from "@/src/utils/compressImage";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { object } from "zod";
 
 export const createProduct = async( data: FormData ) => {
 

@@ -1,12 +1,16 @@
 "use client"
 import { createProduct } from '@/actions/create-product'
+import updateProduct from '@/actions/update-product'
 import { ProductSchema } from '@/src/types'
-import { redirect } from 'next/navigation'
+import { redirect, useParams } from 'next/navigation'
 import React from 'react'
 import { toast } from 'react-toastify'
 
 
 const EditProductForm = ( { children } : { children: React.ReactNode } ) => {
+
+    const params = useParams();
+    const id = +params.id!;
 
     const handleSubmit = async(formData : FormData) => {
         const data = {
@@ -30,7 +34,7 @@ const EditProductForm = ( { children } : { children: React.ReactNode } ) => {
         formDataWithImage.append("categoryId", String(result.data.categoryId) );
         formDataWithImage.append("image", result.data.image);
 
-        const response = await createProduct(formDataWithImage);
+        const response = await updateProduct(formDataWithImage, id);
         if(response?.errors) {
             response.errors.forEach(issue => {
                 toast.error( issue.message );
@@ -38,7 +42,7 @@ const EditProductForm = ( { children } : { children: React.ReactNode } ) => {
             return;
         }
 
-        toast.success("Producto creado correctamente");
+        toast.success("Producto actualizado correctamente");
         redirect("/admin/products");
     } 
 

@@ -55,7 +55,6 @@ const ImageUpload = ( {image} : { image: string | undefined } ) => {
                     type="file" 
                     accept="image/*" 
                     className="hidden"
-                    defaultValue={imageUrl? imageUrl: image }
                     onChange={handleChange}
                 />
 
@@ -85,6 +84,7 @@ const ImageUpload = ( {image} : { image: string | undefined } ) => {
                         <Image
                             fill
                             src={ currentImage  }
+                            style={{ objectFit: "contain" }}
                             alt="Imagen del producto"
                         />
                     </div>
