@@ -13,7 +13,7 @@ const OrdersPage =  () => {
     revalidateOnFocus:false
   });
 
-  if(isLoading) return "cargando..."
+  if(isLoading) return <p>Cargando...</p>
 
 
   if(data) return (
